@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer \\(n\\ge 0\\), define\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\frac{(n/3)!}{(4n/3)!}.\n\\]",
+      "id": "sequence-definition",
+      "lean_fragment": "    ((Nat.factorial (4 * n) : ℚ) * (3 : ℚ) ^ n) /\n      ((Nat.factorial (2 * n) : ℚ) * (Nat.factorial n : ℚ) *\n        Finset.prod (Finset.range n) (fun k => (n : ℚ) + 3 * ((k : ℚ) + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real \\(t\\ge 0\\), use the convention \\(t!=\\Gamma(1+t)\\). The Gamma recurrence gives the rational coefficient formula\n\\[\na(n)=\\frac{3^n(4n)!}{(2n)!\\,n!\\prod_{j=1}^{n}(n+3j)}.\n\\]\nThe product is one when \\(n=0\\), so \\(a(0)=1\\).",
+      "id": "gamma-rational-form",
+      "lean_fragment": "    ((Nat.factorial (4 * n) : ℚ) * (3 : ℚ) ^ n) /\n      ((Nat.factorial (2 * n) : ℚ) * (Nat.factorial n : ℚ) *\n        Finset.prod (Finset.range n) (fun k => (n : ℚ) + 3 * ((k : ℚ) + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(A(x)=\\sum_{n=0}^{\\infty}a(n)x^n\\) be its ordinary generating function.",
+      "id": "ordinary-generating-function",
+      "lean_fragment": "  let series : PowerSeries ℚ := PowerSeries.mk fun n : ℕ =>\n    ((Nat.factorial (4 * n) : ℚ) * (3 : ℚ) ^ n) /\n      ((Nat.factorial (2 * n) : ℚ) * (Nat.factorial n : ℚ) *\n        Finset.prod (Finset.range n) (fun k => (n : ℚ) + 3 * ((k : ℚ) + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that \\(A(x)\\) is algebraic over \\(\\mathbb{Q}(x)\\). Equivalently, show that there exists a nonzero polynomial \\(P(X,Y)\\in\\mathbb{Q}[X,Y]\\) for which \\(P(x,A(x))=0\\) as a formal power series.",
+      "id": "algebraicity",
+      "lean_fragment": "  ∃ relation : Polynomial (Polynomial ℚ),\n    relation ≠ 0 ∧\n      Polynomial.eval₂\n        (Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ)) PowerSeries.X)\n        series relation = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88e9727fe6eee022ff9451db6c26f79bbe08d875",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the rational coefficients by the finite product obtained from the Gamma recurrence. It asks for a nonzero polynomial in two variables that vanishes when the first variable is the formal indeterminate and the second is the full generating series.",
+      "credit": "Peter Bala is credited as the author of OEIS entry A347855, where the algebraicity conjecture appears. The entry is dated September 2021. Frits Beukers and Gert Heckman developed the general finite monodromy criterion cited in the background reference.",
+      "motivation": "Peter Bala’s OEIS entry asks whether a single polynomial relation governs the ordinary generating function of the entire fractional factorial sequence. The hypergeometric decomposition covers all three residue classes of coefficient indices.",
+      "statement": "For each integer \\(n\\ge 0\\), define\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\frac{(n/3)!}{(4n/3)!}.\n\\]\nLet \\(A(x)=\\sum_{n=0}^{\\infty}a(n)x^n\\) be its ordinary generating function. Show that \\(A(x)\\) is algebraic over \\(\\mathbb{Q}(x)\\). Equivalently, show that there exists a nonzero polynomial \\(P(X,Y)\\in\\mathbb{Q}[X,Y]\\) for which \\(P(x,A(x))=0\\) as a formal power series.",
+      "title": "Algebraicity of the ordinary generating function of OEIS A347855"
+    },
+    "zh": {
+      "contribution": "Lean 命题用伽马函数递推得到的有限乘积定义有理系数，再要求一个非零二元多项式在第一变量代入形式不定元、第二变量代入完整生成函数后恒等于零。",
+      "credit": "代数性猜想见彼得·巴拉署名的整数数列在线百科全书条目 A347855。条目日期为二零二一年九月。背景引文中的一般有限单值群判据由弗里茨·伯克斯与格特·赫克曼提出。",
+      "motivation": "彼得·巴拉在整数数列在线百科全书条目中提出，完整分数阶乘数列的普通生成函数是否满足一个统一的多项式关系。条目中的超几何分解覆盖下标模三的全部剩余类。",
+      "statement": "对每个整数 \\(n\\ge 0\\)，定义\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\frac{(n/3)!}{(4n/3)!}.\n\\]\n令 \\(A(x)=\\sum_{n=0}^{\\infty}a(n)x^n\\) 为该数列的普通生成函数。证明 \\(A(x)\\) 在 \\(\\mathbb{Q}(x)\\) 上是代数的。也就是说，证明存在一个非零多项式 \\(P(X,Y)\\in\\mathbb{Q}[X,Y]\\)，使得 \\(P(x,A(x))=0\\) 作为形式幂级数恒等式成立。",
+      "title": "OEIS A347855 普通生成函数的代数性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-234338-3658-BalaAlgebraicityOfTheA347855GeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "At index zero the three factorials, the power of three, and the product over the empty range all equal one. Thus the constant coefficient is one. The evaluated polynomial vanishes at every coefficient, including the constant coefficient.",
+    "correspondence": {
+      "conclusion": "The target asks for a single nonzero polynomial in the formal variable and the generating series whose evaluation vanishes as a rational formal power series.",
+      "correspondence": "The inner polynomial coefficient is evaluated at the formal series indeterminate. The outer polynomial is evaluated at the full generating series. Clearing the common denominators of rational function coefficients gives this bivariate polynomial formulation.",
+      "definitions": "The heading specifies the factorial quotient, Comments gives the Gamma convention, and Offset starts the sequence at zero. The Gamma recurrence makes each coefficient the rational finite product quotient in the target.",
+      "hypotheses": "The coefficient index is an arbitrary natural number. The Gamma arguments lie in the positive real domain, and each rational denominator factor is positive for the resulting index range.",
+      "reviewer": "site-review-lbPzNUQ2GtSJHO-XCOtAtnWv0DRhx3X_h8ObDSQGudg",
+      "scope": "The conjecture covers all coefficients in all three residue classes. The ordinary generating function paragraph in the OEIS entry is the primary source, and the entry credits Peter Bala.",
+      "source_statement": "The A347855 Formula paragraph conjectures that the ordinary generating function displayed as a sum of three hypergeometric terms is algebraic over the field of rational functions with rational coefficients."
+    },
+    "dependencies": "The Gamma recurrence identifies the coefficients, and the embedding of rational functions into formal Laurent series justifies the polynomial reformulation. The Lean target uses Mathlib factorials, finite products, power series and polynomial evaluation.",
+    "domains": "The finite product ranges over natural indices below the coefficient index. Its factors, the coefficients of the series, and the coefficients of the bivariate polynomial are rational. Evaluation takes place in the rational formal power series ring.",
+    "nonvacuity": "All denominator factors are positive, so the rational series is defined at every natural index. The relation is required to be nonzero and the evaluation must vanish at every coefficient of the full series.",
+    "preparer": "site-publication-88e9727fe6eee022ff9451db6c26f79bbe08d875",
+    "reviewer": "site-review-lbPzNUQ2GtSJHO-XCOtAtnWv0DRhx3X_h8ObDSQGudg",
+    "source_sha256": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6",
+    "target_digest": "472d0a609d5d85263d6230e9a50d0d0b7efd6e5de7b53d10ba9d4596223294d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS entry A347855, Formula section, ordinary generating function paragraph. The sequence definition is in the entry heading and the factorial convention is in Comments.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala is credited as the entry author. The three hypergeometric series in the entry satisfy the algebraicity criterion of Frits Beukers and Gert Heckman.",
+    "revision": "88e9727fe6eee022ff9451db6c26f79bbe08d875",
+    "sha256": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6"
+  },
+  "source_digest": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6",
+  "sources": {
+    "README.md": {
+      "sha256": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let series : PowerSeries ℚ := PowerSeries.mk fun n : ℕ =>\n    ((Nat.factorial (4 * n) : ℚ) * (3 : ℚ) ^ n) /\n      ((Nat.factorial (2 * n) : ℚ) * (Nat.factorial n : ℚ) *\n        Finset.prod (Finset.range n) (fun k => (n : ℚ) + 3 * ((k : ℚ) + 1)))\n  ∃ relation : Polynomial (Polynomial ℚ),\n    relation ≠ 0 ∧\n      Polynomial.eval₂\n        (Polynomial.eval₂RingHom (algebraMap ℚ (PowerSeries ℚ)) PowerSeries.X)\n        series relation = 0\n",
+    "state": "preparing",
+    "target_digest": "472d0a609d5d85263d6230e9a50d0d0b7efd6e5de7b53d10ba9d4596223294d5"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the zero index the Gamma ratio, all integer factorials, the power of three and the empty product equal one.",
+      "clause": "sequence-definition",
+      "conclusion": "The Lean coefficient function gives the coefficient named in the heading, after replacing the fractional factorial quotient with its equal rational expression.",
+      "definitions": "The factorial arguments are four times the index, twice the index and the index itself. The fractional factorial quotient is represented by the specified power of three divided by the progression product.",
+      "dependencies": "The sequence definition comes from the OEIS heading and Comments. The finite expression follows from Gamma recurrence and ordinary factorial arithmetic.",
+      "hypotheses": "The source Offset and Comments yield a nonnegative integer index and positive arguments for the Gamma recurrence. Those conditions follow directly from the natural index.",
+      "nonvacuity": "Every factorial and every factor of the progression is positive, so rational division uses a nonzero denominator for every natural index.",
+      "quantifiers": "The phrase for each nonnegative integer is modeled by the natural index of the coefficient function. Every index is included.",
+      "scope_and_credit": "Peter Bala is credited as the entry author. This definition supplies coefficients in all residue classes for the generating function conjecture in Formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the Gamma arguments agree and the finite product is empty. Division therefore gives a constant coefficient of one.",
+      "clause": "gamma-rational-form",
+      "conclusion": "The range starts at zero in Lean and the factor uses the running index plus one. This gives exactly the displayed product from one through the coefficient index and the same rational coefficient.",
+      "definitions": "The two Gamma arguments differ by the natural index. Successive factors are one third of the index plus each integer from one through the index, giving the displayed power of three in the numerator.",
+      "dependencies": "OEIS Comments supplies the Gamma convention. Successive applications of the Gamma recurrence give the rational finite product form used by the target.",
+      "hypotheses": "All Gamma arguments used by the recurrence are positive. Each term in the Lean finite product is the index plus three times a strictly positive integer.",
+      "nonvacuity": "The recurrence factors are positive and the empty product is one. The coefficient formula therefore agrees with the source ratio everywhere.",
+      "quantifiers": "The convention applies to nonnegative real factorial arguments. The recurrence is applied for each natural coefficient index.",
+      "scope_and_credit": "The rational expression represents the source coefficients in the rational number field. The entry author is credited for the sequence and the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is one, and the constructor assigns coefficients at every positive index across all three residue classes.",
+      "clause": "ordinary-generating-function",
+      "conclusion": "The series inside the proposition is the full ordinary generating function denoted by the displayed sum. The three source hypergeometric components describe that same series.",
+      "definitions": "The coefficient at each power of the formal indeterminate is the rational value from the factorial and product formula in the preceding clauses.",
+      "dependencies": "The construction uses the Mathlib power series constructor with rational coefficients and the fixed coefficient formula from the source definition.",
+      "hypotheses": "Each coefficient is rational by the finite product rewrite. The ordinary generating series is formed formally with those coefficients, independently of analytic convergence.",
+      "nonvacuity": "The constructor specifies one coefficient at each natural index. Subsequent polynomial evaluation concerns this uniquely specified series.",
+      "quantifiers": "The series constructor accepts the coefficient function on every natural number. These indices are exactly the summation indices from zero onward.",
+      "scope_and_credit": "The generating function comes from the ordinary generating function paragraph of Peter Bala’s entry. All three source summands contribute to the single series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Clearing rational function denominators is valid in the formal Laurent series field even when a denominator vanishes at the origin. The cleared identity lies in the formal power series ring.",
+      "clause": "algebraicity",
+      "conclusion": "Algebraicity over the rational function field yields a polynomial relation after clearing the common denominator. The inclusion of rational polynomials into rational functions gives the reverse implication.",
+      "definitions": "The inner rational polynomial represents dependence on the formal variable and the outer polynomial represents dependence on the generating series. The two evaluations implement substitution in that order.",
+      "dependencies": "Mathlib provides the polynomial evaluation operations. The algebraic equivalence uses the injection of rational polynomials into rational functions and the embedding of the latter into formal Laurent series.",
+      "hypotheses": "The polynomial coefficients are rational and the witness must be nonzero. The evaluation takes place in the rational formal power series ring.",
+      "nonvacuity": "The condition that the polynomial be nonzero excludes the zero witness. Rational polynomial coefficients embed in the rational function field, so clearing denominators preserves a nonzero relation.",
+      "quantifiers": "One existentially quantified polynomial serves for the entire series. Equality of formal power series imposes equality at every coefficient.",
+      "scope_and_credit": "The positive direction is exactly the conjecture in the OEIS Formula paragraph. Bala is credited as entry author and the Beukers and Heckman citation gives a general background criterion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7777f89708fffdc15a532648cd8531956ddbba534df212d962dc15084cae4019",
+  "repository": "lean4human/L4H-20261211-234338-3658-BalaAlgebraicityOfTheA347855GeneratingFunction",
+  "reviewer_operation": "site-review-lbPzNUQ2GtSJHO-XCOtAtnWv0DRhx3X_h8ObDSQGudg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the complete A347855 conjecture in the ordinary generating function paragraph. The heading, offset and Gamma convention specify all coefficients, and the rational product gives the same coefficient at every index, including zero. The original calls the three components together the ordinary generating function. The target uses that entire series and asks for algebraicity in the equivalent form of one nonzero rational polynomial relation. The separately worded integrality and supercongruence conjectures have their own source locations and problem numbers.",
+  "source_digest": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6",
+  "target_id": "proposition"
+}
