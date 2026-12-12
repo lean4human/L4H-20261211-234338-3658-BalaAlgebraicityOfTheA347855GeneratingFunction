@@ -24,6 +24,30 @@
           "value": "该命题要求为完整的分数阶乘数列的普通生成函数证明一个多项式关系。利用超几何分解，可以逐一检验模三的三个下标剩余类，再推出整个生成函数的代数性。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the three factorials, the power of three, and the product over the empty range all equal one. Thus the constant coefficient is one. The evaluated polynomial vanishes at every coefficient, including the constant coefficient.",
+        "correspondence": {
+          "conclusion": "The target asks for a single nonzero polynomial in the formal variable and the generating series whose evaluation vanishes as a rational formal power series.",
+          "correspondence": "The inner polynomial coefficient is evaluated at the formal series indeterminate. The outer polynomial is evaluated at the full generating series. Clearing the common denominators of rational function coefficients gives this bivariate polynomial formulation.",
+          "definitions": "The heading specifies the factorial quotient, Comments gives the Gamma convention, and Offset starts the sequence at zero. The Gamma recurrence makes each coefficient the rational finite product quotient in the target.",
+          "hypotheses": "The coefficient index is an arbitrary natural number. The Gamma arguments lie in the positive real domain, and each rational denominator factor is positive for the resulting index range.",
+          "reviewer": "site-review-lbPzNUQ2GtSJHO-XCOtAtnWv0DRhx3X_h8ObDSQGudg",
+          "scope": "The conjecture covers all coefficients in all three residue classes. The ordinary generating function paragraph in the OEIS entry is the primary source, and the entry credits Peter Bala.",
+          "source_statement": "The A347855 Formula paragraph conjectures that the ordinary generating function displayed as a sum of three hypergeometric terms is algebraic over the field of rational functions with rational coefficients."
+        },
+        "dependencies": "The Gamma recurrence identifies the coefficients, and the embedding of rational functions into formal Laurent series justifies the polynomial reformulation. The Lean target uses Mathlib factorials, finite products, power series and polynomial evaluation.",
+        "domains": "The finite product ranges over natural indices below the coefficient index. Its factors, the coefficients of the series, and the coefficients of the bivariate polynomial are rational. Evaluation takes place in the rational formal power series ring.",
+        "evidence": {
+          "audit_sha256": "594332fe64ecb39cb71d9f99ba64a5af0a0af48410b25ab21c45921dc6ddd2a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7777f89708fffdc15a532648cd8531956ddbba534df212d962dc15084cae4019"
+        },
+        "nonvacuity": "All denominator factors are positive, so the rational series is defined at every natural index. The relation is required to be nonzero and the evaluation must vanish at every coefficient of the full series.",
+        "preparer": "site-publication-88e9727fe6eee022ff9451db6c26f79bbe08d875",
+        "reviewer": "site-review-lbPzNUQ2GtSJHO-XCOtAtnWv0DRhx3X_h8ObDSQGudg",
+        "source_sha256": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6",
+        "target_digest": "472d0a609d5d85263d6230e9a50d0d0b7efd6e5de7b53d10ba9d4596223294d5"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "88e9727fe6eee022ff9451db6c26f79bbe08d875",
         "sha256": "cff3ee8a797a7fde2bb1c7fa56b2d0ab2d4f6f14457280a1ecd82766440c7ba6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "472d0a609d5d85263d6230e9a50d0d0b7efd6e5de7b53d10ba9d4596223294d5"
     }
   }
